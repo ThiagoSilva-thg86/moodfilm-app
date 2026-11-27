@@ -232,26 +232,6 @@ export default function EntryModal({
     });
   }
 
-  // Quando uma série é selecionada no TMDB
-  function handleSeriesSelect(data) {
-    if (data.genres && data.genres.length > 0) {
-      setAvailableGenres((prev) => Array.from(new Set([...prev, ...data.genres])));
-    }
-    setSeriesData(data);
-    setForm((prev) => ({
-      ...prev,
-      title: data.name,
-      // Preenche gêneros automaticamente se ainda não tiver
-      genres: prev.genres.length === 0 && data.genres?.length > 0
-        ? data.genres.slice(0, 3)
-        : prev.genres,
-    }));
-  }
-
-  function handleSeriesClear() {
-    setSeriesData(null);
-  }
-
   function getMoodOrder(val) {
     const idx = form.moods.indexOf(val);
     return idx; // -1 = não selecionado, 0 = principal, 1/2 = secundários
